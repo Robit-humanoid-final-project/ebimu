@@ -28,6 +28,7 @@
 
 #include <sensor_msgs/msg/imu.hpp>
 #include <std_msgs/msg/float64.hpp>
+#include <std_msgs/msg/empty.hpp>
 
 namespace e2box_imu
 {
@@ -55,6 +56,8 @@ namespace e2box_imu
     void imu_callback(const humanoid_interfaces::msg::ImuMsg::SharedPtr msg);
     std::shared_ptr<rclcpp::Subscription<humanoid_interfaces::msg::ImuMsg>> Imu_Sub;
     std::shared_ptr<rclcpp::Publisher<std_msgs::msg::Float64>> set_yaw_pub_;
+    // 
+    rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_yaw_sub_;
 
   public:
     void setYawOffset(double target_yaw_deg)
@@ -83,6 +86,8 @@ namespace e2box_imu
     void dial_update(double roll, double pitch, double yaw);
     void rosShutDown();
     void dial_callback();
+    // 토픽으로 setYaw 시 발생되는 시그널
+    void setYawRequested();
   };
 } // namespace ebimu
 
