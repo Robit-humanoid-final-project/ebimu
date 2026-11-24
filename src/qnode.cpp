@@ -33,10 +33,24 @@ QNode::QNode(int argc, char** argv)
     imu_bridge_sub_topic,
     rclcpp::QoS(rclcpp::KeepLast(1)).best_effort(),
     std::bind(&QNode::imu_callback, this, std::placeholders::_1));
+
+
+  // 상위 제어기에서 /imu/set_yaw 토픽 발행시 구독함.
+  set_yaw_sub_ = node->create_subscription<std_msgs::msg::Empty>(
+    "/imu/set_yaw",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable(). durability_volatile(),
+    [this](std_msgs::msg::Empty::ConstSharedPtr)
+    {
+        Q_EMIT setYawRequested();
+    }
+  );
+
   imu_publisher_ = node->create_publisher<humanoid_interfaces::msg::ImuMsg>(
     imu_pub_topic, rclcpp::QoS(rclcpp::KeepLast(1)).best_effort());
+
   set_yaw_pub_ = node->create_publisher<std_msgs::msg::Float64>(
     imu_set_yaw_pub_topic, rclcpp::QoS(rclcpp::KeepLast(1)).reliable());
+  
 
   this->start();
 }
@@ -52,6 +66,7 @@ void QNode::imu_callback(const humanoid_interfaces::msg::ImuMsg::SharedPtr msg)
 {
   Q_EMIT dial_update(msg->roll, msg->pitch, msg->yaw);
 }
+
 
 
 void QNode::clearFlag()
