@@ -31,6 +31,8 @@ MainWindow::MainWindow(int argc, char** argv, QWidget* parent) : QMainWindow(par
 
   QObject::connect(qnode, SIGNAL(dial_update(double,double,double)), this, SLOT(imu_return(double,double,double)));
   QObject::connect(qnode, SIGNAL(rosShutDown()), this, SLOT(close()));
+  // setYawRequested와 GUI 연결
+  QObject::connect(qnode, &QNode::setYawRequested, this, &MainWindow::on_pushButton_set_clicked, Qt::QueuedConnection);
 }
 
 void MainWindow::closeEvent(QCloseEvent* event)
@@ -90,11 +92,12 @@ void MainWindow::uiUpdate(double yaw, double roll, double pitch)
   suppress_slider_sync_ = false;
 }
 
+// GUI에서 set yaw 눌렀을 때 실행되는 함수
 void MainWindow::on_pushButton_set_clicked()
 {
     std::cout<<"set 0"<<std::endl;
-    qnode->setYawOffset(0.0);
-    qnode->publishSetYaw(0.0);
+    qnode->setYawOffset(0.0); // qnode.hpp에 위치해 있음
+    qnode->publishSetYaw(0.0); // 
 }
 
 void MainWindow::on_pushButton_2_clicked()
