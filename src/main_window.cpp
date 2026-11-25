@@ -33,6 +33,8 @@ MainWindow::MainWindow(int argc, char** argv, QWidget* parent) : QMainWindow(par
   QObject::connect(qnode, SIGNAL(rosShutDown()), this, SLOT(close()));
   // setYawRequested와 GUI 연결
   QObject::connect(qnode, &QNode::setYawRequested, this, &MainWindow::on_pushButton_set_clicked, Qt::QueuedConnection);
+  QObject::connect(qnode, &QNode::setp90Requested, this, &MainWindow::on_pushButton_set_p90_clicked, Qt::QueuedConnection);
+  QObject::connect(qnode, &QNode::setn90Requested, this, &MainWindow::on_pushButton_set_n90_clicked, Qt::QueuedConnection);
 }
 
 void MainWindow::closeEvent(QCloseEvent* event)
@@ -111,6 +113,7 @@ void MainWindow::on_pushButton_clicked()
     std::cout<<"set pitch"<<std::endl;
     qnode->setPitchOffset(0.0);
 }
+
 
 void MainWindow::on_pushButton_set_p90_clicked()
 {

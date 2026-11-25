@@ -58,6 +58,9 @@ namespace e2box_imu
     std::shared_ptr<rclcpp::Publisher<std_msgs::msg::Float64>> set_yaw_pub_;
     // 
     rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_yaw_sub_;
+    rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_n90_sub_;
+    rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_p90_sub_;
+
 
   public:
     void setYawOffset(double target_yaw_deg)
@@ -88,6 +91,8 @@ namespace e2box_imu
     void dial_callback();
     // 토픽으로 setYaw 시 발생되는 시그널
     void setYawRequested();
+    void setp90Requested();
+    void setn90Requested();
   };
 } // namespace ebimu
 
