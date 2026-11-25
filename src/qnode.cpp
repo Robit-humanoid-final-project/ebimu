@@ -46,7 +46,7 @@ QNode::QNode(int argc, char** argv)
   );
 
   set_p90_sub_ = node->create_subscription<std_msgs::msg::Empty>(
-    "/imu/set_yaw_right",
+    "/imu/set_yaw_left",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable(). durability_volatile(),
     [this](std_msgs::msg::Empty::ConstSharedPtr)
     {
@@ -55,7 +55,7 @@ QNode::QNode(int argc, char** argv)
   );
 
   set_n90_sub_ = node->create_subscription<std_msgs::msg::Empty>(
-    "/imu/set_yaw_left",
+    "/imu/set_yaw_right",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable(). durability_volatile(),
     [this](std_msgs::msg::Empty::ConstSharedPtr)
     {
