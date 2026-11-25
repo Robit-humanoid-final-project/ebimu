@@ -37,7 +37,7 @@ QNode::QNode(int argc, char** argv)
 
   // 상위 제어기에서 /imu/set_yaw 토픽 발행시 구독함.
   set_yaw_sub_ = node->create_subscription<std_msgs::msg::Empty>(
-    "/imu/set_yaw",
+    "/imu/set_yaw_0",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable(). durability_volatile(),
     [this](std_msgs::msg::Empty::ConstSharedPtr)
     {
@@ -46,7 +46,7 @@ QNode::QNode(int argc, char** argv)
   );
 
   set_p90_sub_ = node->create_subscription<std_msgs::msg::Empty>(
-    "/imu/set_yaw_left",
+    "/imu/set_yaw_90",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable(). durability_volatile(),
     [this](std_msgs::msg::Empty::ConstSharedPtr)
     {
@@ -55,7 +55,7 @@ QNode::QNode(int argc, char** argv)
   );
 
   set_n90_sub_ = node->create_subscription<std_msgs::msg::Empty>(
-    "/imu/set_yaw_right",
+    "/imu/set_yaw_m90",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable(). durability_volatile(),
     [this](std_msgs::msg::Empty::ConstSharedPtr)
     {
