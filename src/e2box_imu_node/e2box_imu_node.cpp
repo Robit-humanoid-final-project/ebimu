@@ -431,7 +431,7 @@ void E2BoxIMUNode::publishEulerData()
     else if (pitch_val < -180.0)
         pitch_val += 360.0;
     imu_data.pitch = pitch_val;
-    imu_data.yaw = filtered_yaw_deg + yaw_offset_;
+    imu_data.yaw = std::remainder(filtered_yaw_deg + yaw_offset_, 360.0);
     imu_data.reset_desire_yaw = reset_desire_yaw_pending_;
 
     imu_Pub->publish(imu_data);
