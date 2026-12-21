@@ -432,7 +432,6 @@ void E2BoxIMUNode::publishEulerData()
     else if (pitch_val < -180.0)
         pitch_val += 360.0;
     imu_data.pitch = pitch_val;
- HEAD
     imu_data.yaw = std::remainder(filtered_yaw_deg + yaw_offset_, 360.0);
 
     // Apply the offset before wrapping, since it can cross the ±180° boundary.
@@ -442,7 +441,6 @@ void E2BoxIMUNode::publishEulerData()
     else if (yaw_val < -180.0)
         yaw_val += 360.0;
     imu_data.yaw = yaw_val;
- 4d01982 (feat: set roll, set pitch 토픽 발행으로 가능하게 하기)
     imu_data.reset_desire_yaw = reset_desire_yaw_pending_;
 
     imu_Pub->publish(imu_data);
