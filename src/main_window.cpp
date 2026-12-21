@@ -35,7 +35,7 @@ MainWindow::MainWindow(int argc, char** argv, QWidget* parent) : QMainWindow(par
   QObject::connect(qnode, &QNode::setYawRequested, this, &MainWindow::on_pushButton_set_clicked, Qt::QueuedConnection);
   QObject::connect(qnode, &QNode::setp90Requested, this, &MainWindow::on_pushButton_set_p90_clicked, Qt::QueuedConnection);
   QObject::connect(qnode, &QNode::setn90Requested, this, &MainWindow::on_pushButton_set_n90_clicked, Qt::QueuedConnection);
-  QObject::connect(qnode, &QNode::setPitchRequested, this, &MainWindow::on_pushButton_set_clicked, Qt::QueuedConnection);
+  QObject::connect(qnode, &QNode::setPitchRequested, this, &MainWindow::on_pushButton_clicked, Qt::QueuedConnection);
   QObject::connect(qnode, &QNode::setRollRequested, this, &MainWindow::on_pushButton_2_clicked, Qt::QueuedConnection);
 
 }
