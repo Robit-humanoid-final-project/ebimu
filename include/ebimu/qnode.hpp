@@ -42,7 +42,7 @@ namespace e2box_imu
   public:
     QNode(int argc, char** argv);
     ~QNode();
-    int imu_flag_;
+    int imu_flag_ = -1;
     void clearFlag();
     void publishSetYaw(double target_yaw_deg);
 
@@ -60,7 +60,8 @@ namespace e2box_imu
     rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_yaw_sub_;
     rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_n90_sub_;
     rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_p90_sub_;
-
+    rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr set_pitch_roll_sub_;
+    
 
   public:
     void setYawOffset(double target_yaw_deg)
@@ -93,6 +94,8 @@ namespace e2box_imu
     void setYawRequested();
     void setp90Requested();
     void setn90Requested();
+    void setPitchRequested();
+    void setRollRequested();
   };
 } // namespace ebimu
 

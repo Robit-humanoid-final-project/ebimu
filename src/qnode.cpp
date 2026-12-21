@@ -63,6 +63,17 @@ QNode::QNode(int argc, char** argv)
     }
   );
 
+  // pitch, roll
+  set_pitch_roll_sub_ = node->create_subscription<std_msgs::msg::Empty>(
+    "/imu/set_pitch_roll",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable(). durability_volatile(),
+    [this](std_msgs::msg::Empty::ConstSharedPtr)
+    {
+        Q_EMIT setPitchRequested();
+        Q_EMIT setRollRequested();
+    }
+  );
+
   imu_publisher_ = node->create_publisher<humanoid_interfaces::msg::ImuMsg>(
     imu_pub_topic, rclcpp::QoS(rclcpp::KeepLast(1)).best_effort());
 
